@@ -1,0 +1,87 @@
+zh-CN:
+  activerecord:
+    models:
+      staff_member: 职员
+      customer: 客户
+      address: 地址
+      home_address: 自宅地址
+      work_address: 公司地址
+      phone: 电话号码
+      administrator: 管理员
+      program: 项目
+      entry: 报名
+      allowed_source: 允许IP
+    attributes:
+      staff_member:
+        email: 邮箱
+        family_name: 姓
+        given_name: 名
+        password: 密码
+        password_confirmation: 确认密码
+        start_date: 开始日期
+        end_date: 结束日期
+        suspended: 停用
+      customer:
+        email: 邮箱
+        family_name: 姓
+        given_name: 名
+        password: 密码
+        birth_date: 出生日期
+        gender: 性别
+      address:
+        postal_code: 邮编
+        province: 省
+        city: 市
+        district: 区/县
+        detail: 详细地址
+      home_address:
+        postal_code: 邮编
+        province: 省
+        city: 市
+        district: 区/县
+        detail: 详细地址
+      work_address:
+        postal_code: 邮编
+        province: 省
+        city: 市
+        district: 区/县
+        detail: 详细地址
+        company_name: 公司名
+        department_name: 部门
+      administrator:
+        email: 邮箱
+        password: 密码
+        family_name: 姓
+        given_name: 名
+      program:
+        title: 标题
+        description: 说明
+        application_start_time: 报名开始时间
+        application_end_time: 报名结束时间
+        min_number_of_participants: 最小参加人数
+        max_number_of_participants: 最大参加人数
+    errors:
+      models:
+        staff_member:
+          attributes:
+            email:
+              blank: 不能为空
+              taken: 已被使用
+              invalid: 格式不正确
+        customer:
+          attributes:
+            email:
+              blank: 不能为空
+              taken: 已被使用
+  errors:
+    messages:
+      blank: 不能为空
+      taken: 已被占用
+      invalid: 无效
+      not_found: 未找到
+      not_saved:
+        one: 保存失败：1个错误
+        other: 保存失败：%{count}个错误
+      confirmation: 与%{attribute}不一致
+      too_long: 过长（最多%{count}个字符）
+      too_short: 过短（最少%{count}个字符）

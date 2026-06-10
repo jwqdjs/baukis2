@@ -1,0 +1,22 @@
+<h1>操作日志<%= " - #{@staff_member.family_name} #{@staff_member.given_name}" if @staff_member %></h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>职员</th>
+      <th>操作</th>
+      <th>时间</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @events.each do |e| %>
+    <tr>
+      <td><%= e.staff_member.family_name %> <%= e.staff_member.given_name %></td>
+      <td><%= e.type %></td>
+      <td><%= e.occurred_at %></td>
+    </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to '返回管理面板', admin_root_path %>

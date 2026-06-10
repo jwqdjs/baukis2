@@ -1,0 +1,66 @@
+<h1>客户搜索</h1>
+
+<div style="margin-bottom:12px;"><%= link_to '新建客户', new_staff_customer_path %></div>
+
+<%= form_with model: @search_form, url: search_staff_customers_path, method: :get, local: true, style: 'margin-bottom:16px;' do |f| %>
+  <div style="display:flex;gap:6px;align-items:end;flex-wrap:wrap;">
+    <div>
+      <%= f.label :birth_year, '年', style: 'font-size:11px;display:block;margin-bottom:1px;' %>
+      <%= f.select :birth_year, (1900..Date.today.year).to_a, { include_blank: true }, style: 'padding:2px 4px;font-size:12px;width:70px;' %>
+    </div>
+    <div>
+      <%= f.label :birth_month, '月', style: 'font-size:11px;display:block;margin-bottom:1px;' %>
+      <%= f.select :birth_month, 1..12, { include_blank: true }, style: 'padding:2px 4px;font-size:12px;width:55px;' %>
+    </div>
+    <div>
+      <%= f.label :birth_mday, '日', style: 'font-size:11px;display:block;margin-bottom:1px;' %>
+      <%= f.select :birth_mday, 1..31, { include_blank: true }, style: 'padding:2px 4px;font-size:12px;width:55px;' %>
+    </div>
+    <div>
+      <%= f.label :gender, '性别', style: 'font-size:11px;display:block;margin-bottom:1px;' %>
+      <%= f.select :gender, [['男','male'],['女','female']], { include_blank: true }, style: 'padding:2px 4px;font-size:12px;width:60px;' %>
+    </div>
+    <div>
+      <%= f.label :address_type, '地址', style: 'font-size:11px;display:block;margin-bottom:1px;' %>
+      <%= f.select :address_type, [['自宅','home'],['公司','work']], { include_blank: true }, style: 'padding:2px 4px;font-size:12px;width:60px;' %>
+    </div>
+    <div>
+      <%= f.label :province, '省', style: 'font-size:11px;display:block;margin-bottom:1px;' %>
+      <%= f.text_field :province, style: 'padding:2px 6px;font-size:12px;width:90px;' %>
+    </div>
+    <div>
+      <%= f.label :city, '市', style: 'font-size:11px;display:block;margin-bottom:1px;' %>
+      <%= f.text_field :city, style: 'padding:2px 6px;font-size:12px;width:90px;' %>
+    </div>
+    <div>
+      <%= f.submit '搜索', style: 'padding:3px 12px;font-size:12px;' %>
+    </div>
+  </div>
+<% end %>
+
+<% if @customers %>
+  <table>
+    <thead>
+      <tr>
+        <th>邮箱</th>
+        <th>姓名</th>
+        <th>性别</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @customers.each do |c| %>
+      <tr>
+        <td><%= c.email %></td>
+        <td><%= c.family_name %> <%= c.given_name %></td>
+        <td><%= c.gender == 'male' ? '男' : '女' %></td>
+        <td>
+          <%= link_to '查看', staff_customer_path(c) %>
+          <%= link_to '编辑', edit_staff_customer_path(c) %>
+          <%= link_to '删除', staff_customer_path(c), method: :delete, data: { confirm: '确定删除？' } %>
+        </td>
+      </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

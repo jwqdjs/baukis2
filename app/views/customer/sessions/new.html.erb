@@ -1,0 +1,13 @@
+<h1>客户登录</h1>
+
+<%= form_with model: @login_form, url: customer_session_path, data: { turbo: false }, local: true do |f| %>
+  <div>
+    <%= f.label :email, '邮箱' %>
+    <%= f.email_field :email %>
+  </div>
+  <div>
+    <%= f.label :password, '密码' %>
+    <%= f.password_field :password %>
+  </div>
+  <%= f.submit '登录' %>
+<% end %>

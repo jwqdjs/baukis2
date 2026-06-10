@@ -1,0 +1,18 @@
+<h1>项目详情</h1>
+
+<table>
+  <tr><th>标题</th><td><%= @program.title %></td></tr>
+  <tr><th>说明</th><td><%= @program.description %></td></tr>
+  <tr><th>报名开始</th><td><%= @program.application_start_time %></td></tr>
+  <tr><th>报名结束</th><td><%= @program.application_end_time %></td></tr>
+  <tr><th>最少人数</th><td><%= @program.min_number_of_participants %></td></tr>
+  <tr><th>最多人数</th><td><%= @program.max_number_of_participants %></td></tr>
+  <tr><th>登记职员</th><td><%= @program.registrant&.family_name %></td></tr>
+  <tr><th>报名人数</th><td><%= @program.entries.count %></td></tr>
+</table>
+
+<div style="margin-top:16px;">
+  <%= link_to '编辑', edit_admin_program_path(@program) %> |
+  <%= link_to '返回列表', admin_programs_path %> |
+  <%= link_to '删除', admin_program_path(@program), method: :delete, data: { confirm: '确定删除？' }, style: 'color:#e74c3c;' %>
+</div>

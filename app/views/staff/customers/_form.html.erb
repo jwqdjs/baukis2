@@ -1,0 +1,122 @@
+<h1><%= @customer.new_record? ? '新建' : '编辑' %>客户</h1>
+
+<%= form_with model: @customer, url: @customer.new_record? ? staff_customers_path : staff_customer_path(@customer), local: true do |f| %>
+  <% if @customer.errors.any? %>
+    <div style="color:#e74c3c;margin-bottom:12px;">
+      <% @customer.errors.full_messages.each do |msg| %>
+        <p><%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= f.label :email, '邮箱' %>
+  <%= f.email_field :email, style: 'width:100%;margin-bottom:8px;' %>
+
+  <div style="display:flex;gap:12px;margin-bottom:8px;">
+    <div style="flex:1;">
+      <%= f.label :family_name, '姓' %>
+      <%= f.text_field :family_name, style: 'width:100%;' %>
+    </div>
+    <div style="flex:1;">
+      <%= f.label :given_name, '名' %>
+      <%= f.text_field :given_name, style: 'width:100%;' %>
+    </div>
+  </div>
+
+  <% if @customer.new_record? %>
+    <div style="display:flex;gap:12px;margin-bottom:8px;">
+      <div style="flex:1;">
+        <%= f.label :password, '密码' %>
+        <%= f.password_field :password, style: 'width:100%;' %>
+      </div>
+      <div style="flex:1;">
+        <%= f.label :password_confirmation, '确认密码' %>
+        <%= f.password_field :password_confirmation, style: 'width:100%;' %>
+      </div>
+    </div>
+  <% end %>
+
+  <div style="display:flex;gap:12px;margin-bottom:8px;">
+    <div style="flex:1;">
+      <%= f.label :birth_date, '出生日期' %>
+      <%= f.date_field :birth_date, style: 'width:100%;' %>
+    </div>
+    <div style="flex:1;">
+      <%= f.label :gender, '性别' %>
+      <%= f.select :gender, [['男','male'],['女','female']], { include_blank: true }, style: 'width:100%;padding:4px;' %>
+    </div>
+  </div>
+
+  <h3>自宅地址（可选）</h3>
+  <%= f.fields_for :home_address do |af| %>
+    <div style="display:flex;gap:12px;margin-bottom:8px;">
+      <div style="flex:1;">
+        <%= af.label :postal_code, '邮编' %>
+        <%= af.text_field :postal_code, style: 'width:100%;' %>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-bottom:8px;">
+      <div style="flex:1;">
+        <%= af.label :province, '省' %>
+        <%= af.text_field :province, style: 'width:100%;' %>
+      </div>
+      <div style="flex:1;">
+        <%= af.label :city, '市' %>
+        <%= af.text_field :city, style: 'width:100%;' %>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-bottom:8px;">
+      <div style="flex:1;">
+        <%= af.label :district, '区/县' %>
+        <%= af.text_field :district, style: 'width:100%;' %>
+      </div>
+      <div style="flex:2;">
+        <%= af.label :detail, '街道/楼号/门牌' %>
+        <%= af.text_field :detail, style: 'width:100%;' %>
+      </div>
+    </div>
+  <% end %>
+
+  <h3>公司地址（可选）</h3>
+  <%= f.fields_for :work_address do |af| %>
+    <div style="display:flex;gap:12px;margin-bottom:8px;">
+      <div style="flex:1;">
+        <%= af.label :postal_code, '邮编' %>
+        <%= af.text_field :postal_code, style: 'width:100%;' %>
+      </div>
+      <div style="flex:1;">
+        <%= af.label :company_name, '公司名' %>
+        <%= af.text_field :company_name, style: 'width:100%;' %>
+      </div>
+      <div style="flex:1;">
+        <%= af.label :department_name, '部门' %>
+        <%= af.text_field :department_name, style: 'width:100%;' %>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-bottom:8px;">
+      <div style="flex:1;">
+        <%= af.label :province, '省' %>
+        <%= af.text_field :province, style: 'width:100%;' %>
+      </div>
+      <div style="flex:1;">
+        <%= af.label :city, '市' %>
+        <%= af.text_field :city, style: 'width:100%;' %>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-bottom:8px;">
+      <div style="flex:1;">
+        <%= af.label :district, '区/县' %>
+        <%= af.text_field :district, style: 'width:100%;' %>
+      </div>
+      <div style="flex:2;">
+        <%= af.label :detail, '街道/楼号/门牌' %>
+        <%= af.text_field :detail, style: 'width:100%;' %>
+      </div>
+    </div>
+  <% end %>
+
+  <div style="margin-top:16px;">
+    <%= f.submit '保存', style: 'padding:8px 24px;' %>
+    <%= link_to '取消', staff_customers_path, style: 'margin-left:12px;' %>
+  </div>
+<% end %>

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "indexedAt": 1781043883212,
+  "controllers": {
+    "hello": {
+      "filePath": "/Users/mario/Exec/rails_workspace/japen_in_ror/baukis2/app/javascript/controllers/hello_controller.js",
+      "targets": [],
+      "values": [],
+      "outlets": [],
+      "actions": [],
+      "classes": [],
+      "mtime": 1781023686179.7869
+    }
+  }
+}

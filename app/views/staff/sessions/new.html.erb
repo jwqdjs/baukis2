@@ -1,0 +1,17 @@
+<h1>职员登录</h1>
+
+<%= form_with model: @login_form, url: staff_session_path, data: { turbo: false }, local: true do |f| %>
+  <div>
+    <%= f.label :email, '邮箱' %>
+    <%= f.email_field :email %>
+  </div>
+  <div>
+    <%= f.label :password, '密码' %>
+    <%= f.password_field :password %>
+  </div>
+  <div>
+    <%= f.check_box :remember_me %>
+    <%= f.label :remember_me, '记住登录状态' %>
+  </div>
+  <%= f.submit '登录' %>
+<% end %>

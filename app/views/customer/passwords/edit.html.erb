@@ -1,0 +1,23 @@
+<h1>修改密码</h1>
+
+<%= form_with url: customer_password_path, method: :patch, data: { turbo: false }, local: true do |f| %>
+  <% if @customer.errors.any? %>
+    <div style="color:#e74c3c;">
+      <% @customer.errors.full_messages.each do |msg| %><p><%= msg %></p><% end %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :current_password, '当前密码' %>
+    <%= f.password_field :current_password %>
+  </div>
+  <div>
+    <%= f.label :password, '新密码' %>
+    <%= f.password_field :password %>
+  </div>
+  <div>
+    <%= f.label :password_confirmation, '确认新密码' %>
+    <%= f.password_field :password_confirmation %>
+  </div>
+  <%= f.submit '修改密码' %>
+<% end %>

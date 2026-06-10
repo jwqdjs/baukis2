@@ -1,0 +1,10 @@
+<h1>欢迎</h1>
+
+<p>欢迎来到客户服务中心，<strong><%= current_customer.family_name %><%= current_customer.given_name %></strong></p>
+
+<div class="admin-menu">
+  <div class="admin-card">
+    <h2><%= link_to '查看项目', customer_programs_path %></h2>
+    <p>浏览可报名的项目</p>
+  </div>
+</div>

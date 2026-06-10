@@ -1,0 +1,22 @@
+<h1><%= @program.title %></h1>
+
+<table>
+  <tr><th>说明</th><td><%= @program.description %></td></tr>
+  <tr><th>报名期间</th><td><%= @program.application_start_time %> ~ <%= @program.application_end_time %></td></tr>
+  <tr><th>人数限制</th><td><%= @program.min_number_of_participants %> ~ <%= @program.max_number_of_participants || '不限' %></td></tr>
+  <tr><th>当前报名</th><td><%= @program.entries.count %>人</td></tr>
+</table>
+
+<div style="margin-top:16px;">
+  <% entry = @program.entries.find_by(customer: current_customer) %>
+  <% if entry %>
+    <p><%= entry.canceled? ? '已取消报名' : '已报名此项目' %></p>
+  <% elsif @program.application_start_time && Time.current < @program.application_start_time %>
+    <p style="color:#888;">报名尚未开始</p>
+  <% elsif @program.application_end_time && Time.current > @program.application_end_time %>
+    <p style="color:#888;">报名已截止</p>
+  <% else %>
+    <%= button_to '报名', customer_program_entries_path(@program), method: :post, data: { confirm: '确定报名？' }, style: 'padding:8px 24px;background:#3498db;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:16px;' %>
+  <% end %>
+  <%= link_to '返回列表', customer_programs_path, style: 'margin-left:12px;' %>
+</div>

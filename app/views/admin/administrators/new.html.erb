@@ -1,0 +1,35 @@
+<h1>新建管理员</h1>
+
+<%= form_with model: @administrator, url: admin_administrators_path, local: true do |f| %>
+  <% if @administrator.errors.any? %>
+    <div style="color:#e74c3c;margin-bottom:12px;"><% @administrator.errors.full_messages.each do |m| %><p><%= m %></p><% end %></div>
+  <% end %>
+
+  <%= f.label :email, '邮箱' %>
+  <%= f.email_field :email, style: 'width:100%;margin-bottom:8px;' %>
+
+  <div style="display:flex;gap:12px;margin-bottom:8px;">
+    <div style="flex:1;">
+      <%= f.label :family_name, '姓' %>
+      <%= f.text_field :family_name, style: 'width:100%;' %>
+    </div>
+    <div style="flex:1;">
+      <%= f.label :given_name, '名' %>
+      <%= f.text_field :given_name, style: 'width:100%;' %>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-bottom:8px;">
+    <div style="flex:1;">
+      <%= f.label :password, '密码' %>
+      <%= f.password_field :password, style: 'width:100%;' %>
+    </div>
+    <div style="flex:1;">
+      <%= f.label :password_confirmation, '确认密码' %>
+      <%= f.password_field :password_confirmation, style: 'width:100%;' %>
+    </div>
+  </div>
+
+  <%= f.submit '保存', style: 'padding:8px 24px;' %>
+  <%= link_to '取消', admin_administrators_path, style: 'margin-left:12px;' %>
+<% end %>

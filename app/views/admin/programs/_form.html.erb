@@ -1,0 +1,49 @@
+<h1><%= @program.new_record? ? '新建' : '编辑' %>项目</h1>
+
+<%= form_with model: @program, url: @program.new_record? ? admin_programs_path : admin_program_path(@program), local: true do |f| %>
+  <% if @program.errors.any? %>
+    <div style="color:#e74c3c;margin-bottom:12px;">
+      <% @program.errors.full_messages.each do |msg| %>
+        <p><%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= f.label :title, '标题' %>
+  <%= f.text_field :title, style: 'width:100%;margin-bottom:8px;' %>
+
+  <%= f.label :description, '说明' %>
+  <%= f.text_area :description, style: 'width:100%;margin-bottom:8px;height:80px;' %>
+
+  <div style="display:flex;gap:12px;margin-bottom:8px;">
+    <div style="flex:1;">
+      <%= f.label :application_start_time, '报名开始' %>
+      <%= f.datetime_local_field :application_start_time, style: 'width:100%;' %>
+    </div>
+    <div style="flex:1;">
+      <%= f.label :application_end_time, '报名结束' %>
+      <%= f.datetime_local_field :application_end_time, style: 'width:100%;' %>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-bottom:8px;">
+    <div style="flex:1;">
+      <%= f.label :min_number_of_participants, '最少人数' %>
+      <%= f.number_field :min_number_of_participants, style: 'width:100%;' %>
+    </div>
+    <div style="flex:1;">
+      <%= f.label :max_number_of_participants, '最多人数' %>
+      <%= f.number_field :max_number_of_participants, style: 'width:100%;' %>
+    </div>
+  </div>
+
+  <div style="margin-bottom:8px;">
+    <%= f.label :registrant_id, '登记职员' %>
+    <%= f.collection_select :registrant_id, StaffMember.order(:family_name), :id, ->(s) { "#{s.family_name} #{s.given_name}" }, { include_blank: true }, style: 'width:100%;padding:4px;' %>
+  </div>
+
+  <div style="margin-top:16px;">
+    <%= f.submit '保存', style: 'padding:8px 24px;' %>
+    <%= link_to '取消', admin_programs_path, style: 'margin-left:12px;' %>
+  </div>
+<% end %>

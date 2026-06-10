@@ -1,0 +1,13 @@
+<h1>职员账号详情</h1>
+
+<table>
+  <tr><th>邮箱</th><td><%= @staff_member.email %></td></tr>
+  <tr><th>姓名</th><td><%= @staff_member.family_name %> <%= @staff_member.given_name %></td></tr>
+  <tr><th>开始日期</th><td><%= @staff_member.start_date %></td></tr>
+  <tr><th>结束日期</th><td><%= @staff_member.end_date %></td></tr>
+  <tr><th>状态</th><td><%= @staff_member.suspended? ? '停用' : '启用' %></td></tr>
+</table>
+
+<%= link_to '编辑', edit_admin_staff_member_path(@staff_member) %> |
+<%= link_to '日志', admin_staff_member_staff_events_path(@staff_member) %> |
+<%= link_to '返回列表', admin_staff_members_path %>

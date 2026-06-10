@@ -1,0 +1,37 @@
+<h1>项目列表</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>标题</th>
+      <th>报名期间</th>
+      <th>人数</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @programs.each do |p| %>
+    <tr>
+      <td><%= link_to p.title, customer_program_path(p) %></td>
+      <td><%= p.application_start_time&.strftime('%m/%d') %> ~ <%= p.application_end_time&.strftime('%m/%d') %></td>
+      <td><%= p.entries.count %> / <%= p.max_number_of_participants || '不限' %></td>
+      <td>
+        <% if current_customer %>
+          <% entry = p.entries.find_by(customer: current_customer) %>
+          <% if entry %>
+            <%= entry.canceled? ? '已取消' : '已报名' %>
+          <% elsif p.application_start_time && Time.current < p.application_start_time %>
+            未开始
+          <% elsif p.application_end_time && Time.current > p.application_end_time %>
+            已截止
+          <% else %>
+            <%= button_to '报名', customer_program_entries_path(p), method: :post, form: { style: 'display:inline;' }, data: { confirm: '确定报名？' } %>
+          <% end %>
+        <% else %>
+          <%= link_to '登录后可报名', customer_login_path, style: 'color:#888;font-size:12px;' %>
+        <% end %>
+      </td>
+    </tr>
+    <% end %>
+  </tbody>
+</table>

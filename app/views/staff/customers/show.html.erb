@@ -1,0 +1,32 @@
+<h1>客户详情</h1>
+
+<table>
+  <tr><th>邮箱</th><td><%= @customer.email %></td></tr>
+  <tr><th>姓名</th><td><%= @customer.family_name %> <%= @customer.given_name %></td></tr>
+  <tr><th>性别</th><td><%= @customer.gender == 'male' ? '男' : @customer.gender == 'female' ? '女' : '' %></td></tr>
+  <tr><th>出生日期</th><td><%= @customer.birth_date %></td></tr>
+</table>
+
+<% if @customer.home_address %>
+  <h2>自宅地址</h2>
+  <table>
+    <tr><th>邮编</th><td><%= @customer.home_address.postal_code %></td></tr>
+    <tr><th>地址</th><td><%= @customer.home_address.province %><%= @customer.home_address.city %><%= @customer.home_address.district %><%= @customer.home_address.detail %></td></tr>
+  </table>
+<% end %>
+
+<% if @customer.work_address %>
+  <h2>公司地址</h2>
+  <table>
+    <tr><th>邮编</th><td><%= @customer.work_address.postal_code %></td></tr>
+    <tr><th>地址</th><td><%= @customer.work_address.province %><%= @customer.work_address.city %><%= @customer.work_address.district %><%= @customer.work_address.detail %></td></tr>
+    <tr><th>公司</th><td><%= @customer.work_address.company_name %></td></tr>
+    <tr><th>部门</th><td><%= @customer.work_address.department_name %></td></tr>
+  </table>
+<% end %>
+
+<div style="margin-top:16px;">
+  <%= link_to '编辑', edit_staff_customer_path(@customer) %> |
+  <%= link_to '返回列表', staff_customers_path %> |
+  <%= link_to '删除', staff_customer_path(@customer), method: :delete, data: { confirm: '确定删除？' }, style: 'color:#e74c3c;' %>
+</div>

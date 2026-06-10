@@ -1,0 +1,31 @@
+<h1>职员账号一览</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>邮箱</th>
+      <th>姓名</th>
+      <th>状态</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @staff_members.each do |s| %>
+    <tr>
+      <td><%= s.object.id %></td>
+      <td><%= s.object.email %></td>
+      <td><%= s.full_name %></td>
+      <td><%= s.status_label %></td>
+      <td>
+        <%= link_to '查看', admin_staff_member_path(s.object) %>
+        <%= link_to '编辑', edit_admin_staff_member_path(s.object) %>
+        <%= link_to '日志', admin_staff_member_staff_events_path(s.object) %>
+        <%= link_to '删除', admin_staff_member_path(s.object), method: :delete, data: { confirm: '确定删除？' } %>
+      </td>
+    </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to '新建职员账号', new_admin_staff_member_path %>
